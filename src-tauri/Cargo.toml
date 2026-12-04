@@ -7,7 +7,7 @@ description = "Local-first scientific literature discovery"
 
 [lib]
 name = "sciforatlas_core"
-crate-type = ["lib", "cdylib", "staticlib"]
+crate-type = ["lib"]
 
 [[bin]]
 name = "sciforatlas"
@@ -35,6 +35,11 @@ chrono = { version = "0.4", features = ["serde"] }
 async-trait = "0.1"
 futures-util = "0.3"
 tauri-plugin-dialog = { version = "2", optional = true }
+pdf-inspector = "1.27.2"
+regex = "1.13.2"
+unicode-segmentation = "1.13.3"
+blake3 = "1.8.9"
+pulldown-cmark = { version = "0.13.6", default-features = false }
 
 [dev-dependencies]
 tempfile = "3"
@@ -44,4 +49,8 @@ keyring = { version = "3.6.3", optional = true, default-features = false, featur
 
 [[example]]
 name = "native_citation_acceptance"
+required-features = ["desktop"]
+
+[[example]]
+name = "native_literature_acceptance"
 required-features = ["desktop"]

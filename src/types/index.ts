@@ -91,34 +91,6 @@ export interface CitationGraph {
   edges: { source: string; target: string }[];
   truncated: boolean;
 }
-export interface Dataset {
-  id: string;
-  title: string;
-  description: string | null;
-  authors: string[];
-  year: number | null;
-  repository: string | null;
-  doi: string | null;
-  url: string | null;
-  license: string | null;
-  formats: string[];
-  sizes: string[];
-  related_identifiers: string[];
-  source: string;
-  retrieved_at: string;
-}
-export interface DatasetResult {
-  datasets: Dataset[];
-  total: number;
-  page: number;
-}
-export interface Monitor {
-  id: string;
-  query: SearchQuery;
-  seen: string[];
-  checked_at: string | null;
-}
-
 export interface TimelineResult {
   years: { year: number | null; count: number }[];
   publications: Publication[];

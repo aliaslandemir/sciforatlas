@@ -4,8 +4,8 @@ pub mod citations;
 mod commands;
 pub mod credentials;
 pub mod database;
-pub mod datasets;
 pub mod domain;
+pub mod literature;
 pub mod providers;
 #[cfg(feature = "desktop")]
 pub fn run() {
@@ -18,19 +18,21 @@ pub fn run() {
             let state = application::AppState::new(&path.join("library.db"))
                 .map_err(std::io::Error::other)?;
             app.manage(state);
+            app.manage(literature::commands::State::new(path.join("library.db")));
             Ok(())
         })
         .invoke_handler(tauri::generate_handler![
+            literature::commands::literature_folder,
+            literature::commands::literature_run,
+            literature::commands::literature_progress,
+            literature::commands::literature_cancel,
+            literature::commands::literature_result,
             commands::search_publications,
             commands::cancel_search,
             commands::save_publication,
             commands::list_library,
             commands::remove_publication,
             commands::explore_citations,
-            commands::search_datasets,
-            commands::list_monitors,
-            commands::save_monitor,
-            commands::remove_monitor,
             commands::export_file,
             commands::library_timeline,
             commands::credential_status,

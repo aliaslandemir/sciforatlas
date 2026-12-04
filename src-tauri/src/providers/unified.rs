@@ -257,7 +257,7 @@ mod tests {
     }
     fn paper(doi: &str) -> Publication {
         let mut p = super::super::openalex::normalize(
-            &serde_json::from_str(include_str!("../../../tests/fixtures/openalex.json")).unwrap(),
+            &serde_json::from_str(include_str!("../../tests/fixtures/openalex.json")).unwrap(),
             "now",
         )
         .unwrap();

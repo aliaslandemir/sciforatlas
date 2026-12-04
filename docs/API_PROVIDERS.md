@@ -5,8 +5,6 @@ Official documentation consulted on 2026-11-25 and revisited for Priority 1 on 2
 - OpenAlex: https://help.openalex.org/api/searching/ and https://help.openalex.org/data/works/attributes/
 - Crossref: https://www.crossref.org/documentation/retrieve-metadata/rest-api and https://api.crossref.org/swagger-ui/index.html
 - Europe PMC: https://www.ebi.ac.uk/europepmc/webservices/rest and https://dev.europepmc.org/docs/EBI_Europe_PMC_Web_Service_Reference.pdf
-- DataCite: https://support.datacite.org/docs/api-queries
-- Zenodo: https://developers.zenodo.org/
 - OpenAlex authentication: https://help.openalex.org/api/authentication/
 - Crossref authentication/rate limits: https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication
 - OS credential-store binding: https://docs.rs/keyring/3.6.3/keyring/
@@ -26,17 +24,15 @@ OpenAlex and Europe PMC receive the same validated parenthesized Boolean express
 
 Settings optionally activate OpenAlex Authorization Bearer and Crossref crossref-api-key Bearer credentials from native OS stores. Keys never enter URLs, persistence outside the vault, logs or API responses to the frontend. Startup is anonymous until activation; existing cached results remain unchanged until refreshed. Account quotas/charges may apply to requests and retries.
 
-## Datasets
+## Local documents
 
-DataCite searches `GET https://api.datacite.org/dois` with query, resource-type-id=dataset and page parameters. Zenodo searches `GET https://zenodo.org/api/records` with a dataset resource-type constraint. License, formats, sizes and explicit related identifiers are optional and remain unknown when missing. Relationships are displayed with the provider's relation type; no relationship is inferred from matching words.
-
-Repository links allow users to inspect external download options. The app does not yet perform managed dataset downloads or claim authorization from a missing license. Search text/filters are transmitted only to the selected provider. Citation exploration transmits OpenAlex identifiers. Evidence Search never uploads local content.
+Literature Analysis makes no network calls. Dataset and source-code URLs are extracted as text from articles; no repository search or download occurs.
 
 ## Bounds and testing
 
-All adapters use allowlisted HTTPS endpoints, disabled redirects, 30-second per-attempt timeouts and 12 MiB streamed response limits. Host gates serialize requests and space starts by one second, including Crossref public-pool requirements. At most two retries cover connection/timeout, 429, 500/502/503/504; Retry-After is honored for short retries, and long numeric cooldowns persist across calls (up to 24 hours). Each request including waits has a 95-second deadline. Four graph/dataset requests and eight literature jobs are the desktop admission limits. Snapshot acquisition permits at most nine operations before retries, with an 8 MiB final publication-payload cap. Cache payloads are bounded at 64 MiB/50 entries.
+All adapters use allowlisted HTTPS endpoints, disabled redirects, 30-second per-attempt timeouts and 12 MiB streamed response limits. Host gates serialize requests and space starts by one second, including Crossref public-pool requirements. At most two retries cover connection/timeout, 429, 500/502/503/504; Retry-After is honored for short retries, and long numeric cooldowns persist across calls (up to 24 hours). Each request including waits has a 95-second deadline. Eight publication/citation jobs are the desktop admission limits. Snapshot acquisition permits at most nine operations before retries, with an 8 MiB final publication-payload cap. Cache payloads are bounded at 64 MiB/50 entries.
 
-Tests use explicitly synthetic records only inside test modules and `tests/fixtures`. `examples/research_smoke.rs` verifies actual provider responses, and its successful run is recorded in STATUS.md. Semantic Scholar, Unpaywall and Dataverse remain planned. Native credential persistence and authenticated live requests remain to be accepted on supported OSes.
+Tests use explicitly synthetic records only inside test modules and `src-tauri/tests/fixtures`. `examples/search_acceptance.rs` and `examples/citation_acceptance.rs` verify actual provider responses. Semantic Scholar, Unpaywall and Dataverse remain planned. Native credential persistence and authenticated live requests remain to be accepted on supported OSes.
 
 ## Citation metrics and provenance
 

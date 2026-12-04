@@ -49,37 +49,6 @@ pub async fn explore_citations(
 }
 
 #[tauri::command]
-pub async fn search_datasets(
-    state: tauri::State<'_, AppState>,
-    text: String,
-    provider: String,
-    page: u32,
-) -> Result<crate::datasets::DatasetResult, String> {
-    let _permit = state
-        .research_slots
-        .try_acquire()
-        .map_err(|_| "Too many active research requests. Wait before retrying.")?;
-    crate::datasets::search(&state.research_http, &text, &provider, page).await
-}
-#[tauri::command]
-pub async fn list_monitors(
-    state: tauri::State<'_, AppState>,
-) -> Result<Vec<crate::domain::Monitor>, String> {
-    application::list_monitors(&state).await
-}
-#[tauri::command]
-pub async fn save_monitor(
-    state: tauri::State<'_, AppState>,
-    monitor: crate::domain::Monitor,
-) -> Result<(), String> {
-    application::save_monitor(&state, monitor).await
-}
-#[tauri::command]
-pub async fn remove_monitor(state: tauri::State<'_, AppState>, id: String) -> Result<(), String> {
-    application::remove_monitor(&state, id).await
-}
-
-#[tauri::command]
 pub async fn export_file(
     app: tauri::AppHandle,
     name: String,
@@ -87,7 +56,7 @@ pub async fn export_file(
 ) -> Result<bool, String> {
     use tauri_plugin_dialog::DialogExt;
     let extension = name.rsplit('.').next().unwrap_or("").to_owned();
-    if !["bib", "ris", "csv", "json", "graphml"].contains(&extension.as_str())
+    if !["bib", "ris", "csv", "json", "graphml", "svg"].contains(&extension.as_str())
         || !name.starts_with("sciforatlas-")
         || name.len() > 100
         || name

@@ -17,9 +17,6 @@ vi.mock("./services/api", async (importOriginal) => ({
     save: vi.fn(),
     library: vi.fn(),
     remove: vi.fn(),
-    saveMonitor: vi.fn(),
-    monitors: vi.fn(),
-    datasets: vi.fn(),
   },
 }));
 const paper: Publication = {
@@ -162,32 +159,6 @@ it("uses precise keyword groups and multiple providers", async () => {
         providers: ["OpenAlex", "Europe PMC"],
       }),
       expect.any(String),
-    ),
-  );
-});
-it("finds local evidence without an AI call", async () => {
-  render(<App />);
-  fireEvent.click(screen.getByRole("button", { name: "Evidence Search" }));
-  fireEvent.change(screen.getByLabelText("Keywords or question"), {
-    target: { value: "What is fixture?" },
-  });
-  fireEvent.click(screen.getByRole("button", { name: "Find evidence" }));
-  expect(await screen.findByText("Fixture abstract")).toBeInTheDocument();
-  expect(api.search).not.toHaveBeenCalled();
-});
-it("saves the submitted query for monitoring", async () => {
-  vi.mocked(api.saveMonitor).mockResolvedValue();
-  render(<App />);
-  search();
-  fireEvent.click(
-    await screen.findByRole("button", { name: "Monitor this search" }),
-  );
-  await waitFor(() =>
-    expect(api.saveMonitor).toHaveBeenCalledWith(
-      expect.objectContaining({
-        query: expect.objectContaining({ text: "test topic", sort: "date" }),
-        seen: [],
-      }),
     ),
   );
 });

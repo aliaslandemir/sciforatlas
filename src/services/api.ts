@@ -4,8 +4,6 @@ import type {
   SearchQuery,
   SearchResult,
   CitationGraph,
-  DatasetResult,
-  Monitor,
   TimelineResult,
 } from "../types";
 export const desktopAvailable = () => isTauri();
@@ -41,11 +39,6 @@ export const api = {
       sessionId,
       requestId,
     }),
-  datasets: (text: string, provider: string, page: number) =>
-    call<DatasetResult>("search_datasets", { text, provider, page }),
-  monitors: () => call<Monitor[]>("list_monitors"),
-  saveMonitor: (monitor: Monitor) => call<void>("save_monitor", { monitor }),
-  removeMonitor: (id: string) => call<void>("remove_monitor", { id }),
   search: (query: SearchQuery, requestId: string) =>
     call<SearchResult>("search_publications", { query, requestId }),
   cancel: (requestId: string) => call<void>("cancel_search", { requestId }),

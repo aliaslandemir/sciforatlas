@@ -30,3 +30,6 @@ Thumbs.db
 *.db-journal
 *.sqlite*-journal
 .npm/
+
+# Local user document corpus
+src-tauri/analysethis/

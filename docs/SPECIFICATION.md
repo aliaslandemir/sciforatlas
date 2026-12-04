@@ -1,649 +1,317 @@
-# sciforatlas — Software Development Specification
+# sciforatlas — Refactoring, Optimization and Local Literature Analysis
 
-## 1. Project objective
-
-Act as a senior software architect and full-stack software engineer.
-
-Design and implement a production-oriented, cross-platform scientific discovery application named sciforatlas.
-
-The application must enable researchers, engineers, students and independent users to discover, organize, analyze and explore scientific literature and datasets across different scientific disciplines.
-
-This is a general-purpose software product, not a research-specific prototype.
-
-Build an actual functioning application, not merely a conceptual demonstration.
-
-## 2. Development environment
-
-- Development: VS Code, WSL2, Ubuntu.
-- Version control: Git.
-- Repository hosting: GitHub.
-- Target platforms: Windows, macOS and Linux.
-- Architecture: local-first, modular, asynchronous.
-- Distribution: standalone desktop installers.
-- Use stable, maintained dependencies.
-- Avoid unnecessary external runtime requirements.
-- Do not require Python, Docker or a separate database server on end-user machines.
-
-Inspect the existing development environment before installing dependencies. Consult current official documentation when implementing external API integrations.
-
-## 3. Technology stack
-
-Use:
-
-- Rust for the application core.
-- Tauri 2 for the desktop framework.
-- TypeScript and React for the frontend.
-- Vite for frontend development.
-- SQLite for persistent storage.
-- SQLite FTS5 for initial full-text search.
-- Tokio for asynchronous execution.
-- Reqwest for HTTP requests.
-- Serde for serialization.
-- Cytoscape.js for interactive citation networks.
-- Plotly.js for charts and timelines, loaded only when required.
-- Vitest for frontend unit testing.
-- Cargo for Rust testing and dependency management.
-- GitHub Actions for continuous integration and release builds.
-
-Prefer a modular monolith over microservices.
-
-Do not introduce additional infrastructure without a demonstrated requirement.
-
-## 4. Core functionality
-
-### 4.1 Literature discovery
-
-Implement a unified scientific search interface supporting:
-
-- Keywords.
-- Natural-language scientific questions.
-- Exact phrases.
-- Boolean expressions.
-- Author names.
-- DOI identifiers.
-- Journal names.
-- Scientific concepts.
-- Publication date ranges.
-
-Search multiple scientific databases concurrently.
-
-Initial database integrations:
-
-1. OpenAlex.
-2. Crossref.
-3. Europe PMC.
-4. Semantic Scholar.
-5. Unpaywall or supported open-access alternatives.
-
-Use official APIs rather than unauthorized scraping.
-
-Implement each provider as an independent adapter with a common interface.
-
-Support pagination, configurable result limits, caching, request cancellation, authentication, rate limiting and partial provider failures.
-
-### 4.2 Filtering and ranking
-
-Allow users to filter publications by:
-
-- Publication year.
-- Minimum and maximum citation count.
-- Journal.
-- Journal impact factor, when licensed data is available.
-- Author.
-- Institution.
-- Publication type.
-- Scientific discipline.
-- Open-access availability.
-- Dataset availability.
-- Relevance score.
-
-Support sorting by relevance, citations, publication date and citation velocity where sufficient historical data exists.
-
-Distinguish missing metadata from zero values.
-
-Never fabricate journal impact factors or citation statistics.
-
-Store the source and retrieval date of bibliometric metrics.
-
-### 4.3 Historical discovery engine
-
-Implement backward and forward citation exploration.
-
-Starting from selected publications:
-
-- Discover cited references.
-- Discover subsequent citing publications.
-- Identify foundational publications.
-- Identify emerging research directions.
-- Detect related research communities.
-- Identify highly connected publications.
-- Construct directed citation networks.
-- Support configurable exploration depth.
-- Limit graph expansion to prevent uncontrolled API usage.
-
-Implement PageRank and additional graph metrics where useful.
-
-Clearly distinguish citation counts from graph-based importance scores.
-
-### 4.4 Visualization
-
-Provide interactive views for:
-
-- Publication timeline.
-- Citation network.
-- Research clusters.
-- Publication counts over time.
-- Citation distributions.
-- Scientific topic evolution.
-- Author collaboration networks.
-- Journal distributions.
-
-Allow users to zoom, pan, select nodes, inspect publications and expand citation networks.
-
-Support filtering directly within visualizations.
-
-Use progressive rendering and graph-size limits to maintain responsiveness.
-
-### 4.5 Document management
-
-Implement a local scientific paper library.
-
-Support:
-
-- Authorized open-access PDF downloads.
-- Manual PDF imports.
-- PDF preview.
-- Text extraction.
-- Metadata extraction.
-- DOI matching.
-- Duplicate detection.
-- Full-text indexing.
-- Collections and tags.
-- Notes and favorites.
-- Download progress.
-- Local storage management.
-
-Store PDF files separately from SQLite metadata.
-
-Use checksums for duplicate detection and validate downloaded files.
-
-Respect copyright, access restrictions and publisher licensing.
-
-Never bypass paywalls.
-
-### 4.6 Dataset discovery
-
-Implement a separate dataset search interface.
-
-Integrate:
-
-- DataCite.
-- Zenodo.
-- Dataverse repositories.
-- Additional scientific repositories through provider adapters.
-
-Allow dataset discovery using keywords, scientific questions, DOI identifiers and related publications.
-
-Display:
-
-- Dataset title.
-- Description.
-- Authors.
-- Publication year.
-- Repository.
-- DOI.
-- File formats.
-- File sizes.
-- License.
-- Associated publications.
-- Download availability.
-
-Support authorized downloads with file-size warnings, progress indicators and cancellation.
-
-Create explicit relationships between publications and datasets where evidence exists.
-
-### 4.7 Search intelligence
-
-Implement search in progressive stages:
-
-Stage 1:
-
-- Keyword-based retrieval.
-- Boolean filtering.
-- SQLite FTS5 ranking.
-- Metadata-based ranking.
-
-Stage 2:
-
-- Query expansion.
-- Synonym handling.
-- Related scientific terminology.
-- Citation-based recommendations.
-
-Stage 3:
-
-- Optional semantic embeddings.
-- Hybrid keyword and semantic ranking.
-- Reciprocal rank fusion.
-- Semantic similarity search.
-
-Stage 4:
-
-- Optional LLM-assisted scientific questions.
-- Retrieval-augmented generation.
-- Multi-document comparison.
-- Scientific information extraction.
-
-Keep AI services optional.
-
-The application must remain useful without an LLM, API subscription or dedicated GPU.
-
-### 4.8 AI integration
-
-Define a generic AI provider interface.
-
-Support future integrations with:
-
-- OpenAI.
-- Anthropic.
-- Gemini.
-- Ollama-compatible local services.
-- OpenAI-compatible external endpoints.
-
-Allow users to configure their preferred provider.
-
-Implement evidence-grounded answers with direct links to supporting publications and document passages.
-
-Clearly distinguish extracted information, generated summaries and model interpretations.
-
-Do not automatically upload private documents to external AI services without user authorization.
-
-### 4.9 Research monitoring
-
-Implement saved searches and research alerts.
-
-Support:
-
-- Saved keyword queries.
-- New publication discovery.
-- New citation discovery.
-- New dataset discovery.
-- Comparison with previous search results.
-- Configurable refresh intervals while the application is running.
-
-Background operating-system scheduling may be introduced later.
-
-### 4.10 Export and interoperability
-
-Support:
-
-- CSV.
-- JSON.
-- BibTeX.
-- RIS.
-- GraphML.
-- Markdown.
-- Network visualization exports.
-
-Ensure compatibility with common reference management workflows, including Zotero.
-
-## 5. User interface
-
-Create a professional desktop application with a collapsible sidebar.
-
-Main navigation:
-
-- Discover.
-- Citation Map.
-- Timeline.
-- Library.
-- Datasets.
-- Ask.
-- Monitoring.
-- Settings.
-
-The Discover page should contain:
-
-- Main search bar.
-- Database selection.
-- Advanced filters.
-- Results table.
-- Publication detail panel.
-- Pagination.
-- Save and download controls.
-
-Design requirements:
-
-- Clean, minimal scientific interface.
-- Light and dark themes.
-- Responsive layouts.
-- Accessible keyboard navigation.
-- Loading and empty states.
-- Actionable error messages.
-- Cancellable long-running operations.
-- Virtualized tables for large result sets.
-
-Avoid excessive animations and decorative elements.
-
-Prioritize information density, readability and usability.
-
-## 6. Software architecture
-
-Separate frontend presentation, application logic, domain models and infrastructure.
-
-Suggested repository structure:
+## 1. Project location
 
 ```text
-sciforatlas/
-├── AGENTS.md
-├── README.md
-├── LICENSE
-├── CHANGELOG.md
-├── package.json
-├── src/
-│   ├── components/
-│   ├── features/
-│   ├── pages/
-│   ├── hooks/
-│   ├── services/
-│   ├── types/
-│   └── App.tsx
-├── src-tauri/
-│   ├── Cargo.toml
-│   ├── tauri.conf.json
-│   ├── migrations/
-│   └── src/
-│       ├── commands/
-│       ├── domain/
-│       ├── providers/
-│       ├── search/
-│       ├── citations/
-│       ├── documents/
-│       ├── datasets/
-│       ├── database/
-│       ├── ai/
-│       ├── security/
-│       ├── config/
-│       └── lib.rs
-├── tests/
-├── docs/
-│   ├── ARCHITECTURE.md
-│   ├── DEVELOPMENT_PLAN.md
-│   ├── DATA_MODEL.md
-│   ├── API_PROVIDERS.md
-│   └── STATUS.md
-└── .github/
-    └── workflows/
+\\wsl$\Ubuntu-24.04\home\ali\projects\sciforatlas
 ```
 
-Adjust this structure when technically justified.
-
-Keep business logic independent of Tauri commands where practical.
-
-Define typed interfaces for publication providers, dataset providers, storage, document extraction and AI services.
-
-Use dependency injection where it improves testability.
+Existing stack: Rust, Tauri, React, TypeScript and SQLite.
 
-Avoid oversized modules and tightly coupled components.
+First, inspect the entire repository, architecture, dependencies, frontend, backend, database, documentation and existing functionality. Understand the current implementation before making changes.
 
-## 7. Database design
+## 2. Remove unnecessary functionality
 
-Implement versioned SQLite migrations.
+Completely remove the following standalone features:
 
-Initial entities:
+- Dataset discovery and search
+- Evidence search
+- Monitoring and alerts
 
-- Publications.
-- Authors.
-- PublicationAuthors.
-- Journals.
-- Institutions.
-- Citations.
-- Topics.
-- PublicationTopics.
-- PublicationIdentifiers.
-- PublicationMetrics.
-- Datasets.
-- PublicationDatasets.
-- Documents.
-- DocumentChunks.
-- Collections.
-- CollectionItems.
-- Tags.
-- Notes.
-- SavedSearches.
-- ProviderCache.
-- BackgroundJobs.
+Remove their associated:
 
-Normalize DOI identifiers.
+- UI components and navigation entries
+- Backend commands and services
+- API integrations
+- Unused database structures
+- Dependencies
+- Configuration entries
+- Tests and documentation specific to removed features
 
-Use stable internal identifiers.
+Preserve dataset links extracted from scientific articles. Dataset discovery as a separate service is no longer needed.
 
-Deduplicate publications using DOI, external database identifiers and conservative metadata matching.
+Review the remaining software critically. Identify redundant components, unnecessary abstractions, duplicated logic, unused dependencies and unfinished functionality.
 
-Preserve provider-specific identifiers and provenance.
+Remove unnecessary complexity without breaking useful existing features or deleting saved user data.
 
-Create appropriate indexes and foreign keys.
+## 3. Performance optimization
 
-Use transactional operations and parameterized SQL.
+Prioritize speed, low memory consumption and maintainability.
 
-Implement backup, export and database recovery procedures.
+- Keep computational operations in Rust.
+- Avoid unnecessary frontend processing.
+- Reduce redundant API requests and database queries.
+- Optimize SQLite queries and indexes.
+- Use bounded parallel processing where beneficial.
+- Avoid unnecessary data copying, serialization and cloning.
+- Use incremental processing and caching.
+- Reduce frontend re-rendering.
+- Remove unused dependencies.
+- Keep the application responsive during expensive operations.
+- Evaluate startup time, binary size and memory consumption.
 
-## 8. Performance requirements
+Do not introduce additional frameworks or dependencies unless justified.
 
-Design for ordinary consumer computers.
+Measure performance before and after optimization. Do not make unsupported performance claims.
 
-- Target operation without a dedicated GPU.
-- Support machines with 8 GB RAM.
-- Avoid loading entire scientific databases into memory.
-- Use asynchronous networking with bounded concurrency.
-- Cache API responses.
-- Use incremental document indexing.
-- Stream large downloads.
-- Paginate search results.
-- Virtualize large tables.
-- Render large graphs progressively.
-- Avoid blocking the user interface.
-- Introduce configurable storage limits.
-- Benchmark performance before adding complex infrastructure.
+## 4. New module: Literature Analysis
 
-Use SQLite FTS5 initially. Introduce Tantivy or alternative indexing technology only if profiling demonstrates a meaningful performance bottleneck.
+Introduce a new main section called **Literature Analysis**, containing three subsections:
 
-## 9. Security and privacy
+- Documents
+- Article Analysis
+- Collection Analysis
 
-- Store API credentials using an appropriate secure credential store.
-- Never commit secrets to Git.
-- Use least-privilege Tauri capabilities.
-- Validate all external inputs.
-- Validate file paths and download destinations.
-- Prevent path traversal.
-- Enforce download size limits.
-- Handle untrusted PDFs and external metadata safely.
-- Use HTTPS for external services.
-- Treat retrieved scientific text as untrusted data, not executable instructions.
-- Do not execute instructions embedded in papers or datasets.
-- Disable telemetry by default.
-- Do not expose unrestricted shell or filesystem commands to the frontend.
+All processing should work locally and offline.
 
-Document all external data transfers and privacy implications.
+### 4.1 Documents — PDF to Markdown
 
-## 10. Testing requirements
+Allow the user to select a local folder containing scientific PDF files, Markdown files or both.
 
-Implement:
+Use pdf-inspector as the primary PDF parsing library.
 
-- Rust unit tests.
-- Frontend unit tests.
-- Provider contract tests using mock API responses.
-- Database migration tests.
-- Deduplication tests.
-- Citation graph tests.
-- Filtering and ranking tests.
-- Download validation tests.
-- Error handling tests.
-- Cross-platform build tests.
+Repository:
+https://github.com/firecrawl/pdf-inspector
 
-Tests must not depend on paid APIs.
+Rust API:
+https://github.com/firecrawl/pdf-inspector/blob/main/docs/rust-api.md
 
-Create representative fixtures for scientific publications, citation networks and datasets.
+Integrate it directly into the Rust backend using its documented library API.
 
-Include performance benchmarks for large metadata collections and citation graphs.
+Requirements:
 
-Do not report a feature as implemented unless it works and has been verified.
+- Select a folder through the native file dialog.
+- Detect PDF and Markdown files.
+- Support optional recursive folder scanning.
+- Convert PDFs into Markdown.
+- Preserve headings, paragraphs, captions and tables where possible.
+- Preserve original PDF files.
+- Allow selection of an output folder.
+- Skip previously converted, unchanged PDFs.
+- Detect scanned or unreadable PDFs.
+- Display processing progress and individual errors.
+- Support cancellation and bounded parallel processing.
 
-## 11. Development roadmap
+Do not add Python, OCR, LLMs, cloud services or GPU requirements at this stage.
 
-### Phase 0 — Foundation
+### 4.2 Article Analysis
 
-- Inspect development environment.
-- Initialize Git repository.
-- Generate project documentation.
-- Create AGENTS.md.
-- Initialize Tauri, Rust, React and TypeScript.
-- Configure linting, formatting and testing.
-- Create basic application shell.
+Analyze each Markdown article individually and extract structured information:
 
-Acceptance criteria: application launches and automated checks pass.
+- Title
+- DOI
+- Authors
+- Publication year
+- Keywords
+- Methods
+- Materials
+- Figure captions
+- Table captions
+- Equations
+- Key findings
+- Dataset links
+- Source code links
+- Supplementary materials
+- References
 
-### Phase 1 — Functional literature search
+Additionally, calculate:
 
-- Implement OpenAlex integration.
-- Implement normalized publication models.
-- Implement SQLite persistence.
-- Create search page.
-- Implement pagination, filtering and sorting.
-- Display actual publication metadata.
+- Total word count
+- Unique word count
+- Word frequency
+- Frequent two-word phrases
+- Frequent three-word phrases
+- Section-level word frequencies
 
-Acceptance criteria: users can search, filter and save real scientific publications.
+Use lightweight, deterministic text-processing methods:
 
-### Phase 2 — Multi-provider discovery
+- Section and heading detection
+- Regular expressions
+- Tokenization
+- Stopword filtering
+- Phrase frequency analysis
+- URL and DOI extraction
+- TF-IDF for candidate keyword identification
 
-- Integrate Crossref and Europe PMC.
-- Add additional supported providers.
-- Implement concurrent searches.
-- Implement deduplication, caching and rate limiting.
-- Add provider status indicators.
+Distinguish author-provided keywords from automatically extracted keywords.
 
-Acceptance criteria: unified search remains functional when one provider fails.
+Distinguish the article's own DOI from cited DOIs.
 
-### Phase 3 — Historical analysis
+Exclude bibliography content from general word-frequency calculations by default.
 
-- Implement citation traversal.
-- Implement citation graph construction.
-- Create interactive network visualization.
-- Create historical publication timeline.
-- Implement graph ranking metrics.
+Do not generate unsupported scientific interpretations. Methods, materials and findings should be extracted from identifiable sections or passages. If information cannot be reliably identified, mark it as unavailable.
 
-Acceptance criteria: users can explore a publication's references and subsequent citing literature.
+Retain original source passages and locations where available.
 
-### Phase 4 — Library and documents
+Store structured results in SQLite and support JSON and CSV export.
 
-- Implement collections.
-- Implement open-access PDF downloads.
-- Implement manual imports.
-- Implement PDF preview and text extraction.
-- Implement full-text indexing.
-- Implement export formats.
+### 4.3 Collection Analysis
 
-Acceptance criteria: users can search their saved paper collections offline.
+Analyze all Markdown articles within a selected folder as a single scientific literature collection.
 
-### Phase 5 — Dataset discovery
+Calculate:
 
-- Integrate DataCite and Zenodo.
-- Implement dataset search.
-- Implement publication–dataset relationships.
-- Implement authorized file downloads.
+- Number of articles
+- Publication year distribution
+- Most frequent scientific terms
+- Most frequent scientific phrases
+- Keyword document frequency
+- TF-IDF keyword importance
+- Keyword co-occurrence
+- Frequently reported methods and materials
+- Author frequency
+- Cited DOI frequency
+- Article similarity
+- Vocabulary overlap
 
-Acceptance criteria: users can independently discover datasets and inspect their licenses and metadata.
+Distinguish between:
 
-### Phase 6 — Advanced retrieval
+- Term frequency: how often a term appears.
+- Document frequency: how many articles contain a term.
+- Normalized frequency: occurrences per 1,000 words.
 
-- Implement query expansion.
-- Implement optional semantic search.
-- Implement hybrid ranking.
-- Introduce AI provider abstraction.
-- Implement evidence-grounded question answering.
+Avoid allowing longer articles to dominate collection statistics. Identify duplicate articles using DOI and content hashes.
 
-Acceptance criteria: users can ask questions about selected publications and inspect the supporting evidence.
+### 4.4 Statistical visualizations
 
-### Phase 7 — Product preparation
+Provide clean, interactive, publication-oriented figures:
 
-- Improve accessibility.
-- Profile and optimize performance.
-- Implement data backup.
-- Create cross-platform installation packages.
-- Configure GitHub Actions release builds.
-- Document installation and user workflows.
-- Establish secure update and release mechanisms.
-- Prepare user-facing license and privacy documentation.
+| Visualization        | Purpose                            |
+| -------------------- | ---------------------------------- |
+| Horizontal bar chart | Most frequent terms and phrases    |
+| Line or bar chart    | Publications over time             |
+| Heatmap              | Keyword co-occurrence              |
+| Heatmap              | Article similarity                 |
+| Stacked bar chart    | Methods and materials distribution |
+| Box plot             | Article word-count distribution    |
 
-Acceptance criteria: installable and tested release packages for supported operating systems.
+Use existing frontend visualization dependencies where possible. Otherwise, evaluate a single lightweight charting library.
 
-### Phase 8 — Future expansion
+Include:
 
-Consider:
+- Configurable top-N results
+- Search and filtering
+- Raw and normalized frequencies
+- Custom stopwords
+- Section selection
+- CSV export
+- SVG or PNG figure export
+- Light and dark mode compatibility
 
-- Local embedding models.
-- Scientific knowledge graphs.
-- Shared libraries.
-- Cloud synchronization.
-- Research monitoring.
-- Plugin or extension architecture.
-- Optional browser-based access.
+Avoid decorative visualizations that provide little scientific value.
 
-Do not implement these before the fundamental application is stable.
+## 5. Architecture
 
-## 12. Coding standards
+Maintain a clear separation between:
 
-- Prefer clear, maintainable code over clever abstractions.
-- Use descriptive names.
-- Use explicit types and structured error handling.
-- Avoid unnecessary dependencies.
-- Avoid premature optimization.
-- Keep modules independently testable.
-- Document architectural decisions.
-- Use reproducible builds and dependency lockfiles.
-- Do not leave silent error handlers.
-- Do not use fabricated API results outside explicitly labeled test fixtures.
-- Follow conventional Git commit practices.
+- PDF conversion
+- Markdown parsing
+- Article information extraction
+- Text statistics
+- Collection statistics
+- Persistence
+- Visualization
 
-## 13. Codex execution instructions
+Use the existing project architecture wherever practical. Do not create unnecessary architectural layers.
 
-Work directly in the repository.
+Perform computational work in Rust. Use React primarily for interaction and visualization.
 
-First inspect the current environment and existing files.
+Consider the following Rust libraries only where needed:
 
-Create:
+| Library              | Purpose             |
+| -------------------- | ------------------- |
+| pdf-inspector        | PDF conversion      |
+| walkdir              | Directory traversal |
+| rayon                | Parallel processing |
+| pulldown-cmark       | Markdown parsing    |
+| regex                | Pattern extraction  |
+| unicode-segmentation | Tokenization        |
+| blake3               | Content hashing     |
+| serde                | Serialization       |
 
-- AGENTS.md.
-- README.md.
-- docs/ARCHITECTURE.md.
-- docs/DEVELOPMENT_PLAN.md.
-- docs/STATUS.md.
+Reuse existing dependencies before introducing new ones.
 
-Use AGENTS.md to maintain persistent engineering instructions.
+## 6. User experience
 
-Implement the project sequentially according to the development phases.
+Keep the interface simple.
 
-For each phase:
+The intended workflow is:
 
-1. Define implementation tasks.
-2. Implement working code.
-3. Run formatting and static analysis.
-4. Run relevant tests.
-5. Verify application behavior.
-6. Fix discovered errors.
-7. Update documentation and project status.
-8. Report completed functionality and unresolved limitations.
+1. Select a local folder.
+2. Detect documents.
+3. Convert PDFs to Markdown.
+4. Analyze individual articles.
+5. Generate collection statistics.
+6. Explore and export results.
 
-Never mark a phase complete when acceptance criteria have not been met.
+Allow users to analyze existing Markdown files without repeating PDF conversion.
 
-Continue through development phases where feasible. If blocked by missing credentials, permissions, platform dependencies or unavailable services, document the blocker and continue with independent tasks.
+Do not automatically upload documents or communicate with external services.
 
-Do not create fake integrations to hide external service limitations.
+## 7. Testing and validation
 
-Do not perform destructive Git operations or publish releases without authorization.
+Test against representative scientific articles, including:
 
-Prioritize a functioning end-to-end application over implementing every advanced feature simultaneously.
+- Single-column and double-column publications
+- Articles with equations
+- Articles with extensive references
+- Articles with supplementary material links
+- Articles containing tables
+- Duplicate articles
+- Missing DOI information
+- Malformed or incomplete documents
+- Scanned PDFs
+- Large document collections
 
-Begin by inspecting the repository and implementing Phase 0 and Phase 1. Do not stop after producing documentation. Generate and test the actual software.
+Benchmark collections of approximately 10, 100 and 1,000 articles where practical.
 
-The long-term objective is a lightweight, reliable and extensible scientific discovery product suitable for real users.
+Measure:
+
+- PDF conversion time
+- Article analysis time
+- Collection analysis time
+- Peak memory consumption
+- Cache effectiveness
+- Application responsiveness
+
+Run existing tests, formatting, linting, type checking and build checks.
+
+## 8. Implementation principles
+
+- Simple, readable and maintainable code.
+- Natural, concise technical comments.
+- No unnecessary AI-generated boilerplate.
+- No placeholder functionality.
+- No speculative features.
+- No unnecessary documentation files.
+- No overengineering.
+- No fabricated extraction results.
+- Preserve Windows and Linux compatibility.
+
+## 9. Execution order
+
+1. Audit the existing repository.
+2. Identify unnecessary functionality and dependencies.
+3. Remove obsolete features safely.
+4. Optimize the existing architecture.
+5. Integrate PDF-to-Markdown conversion.
+6. Implement individual article analysis.
+7. Implement collection analysis.
+8. Add statistical visualizations.
+9. Test and benchmark.
+10. Update the README and relevant documentation.
+
+Implement the changes rather than only producing a development plan.
+
+At completion, provide a concise report containing:
+
+- Removed functionality
+- Architectural changes
+- New functionality
+- Added and removed dependencies
+- Performance measurements
+- Test results
+- Known limitations
+- Remaining technical issues
+
+This specification supersedes the previous standalone dataset, evidence-search and monitoring roadmap. Existing discovery, citation mapping and saved-library functionality remain supported.

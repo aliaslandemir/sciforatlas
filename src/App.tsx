@@ -1,6 +1,13 @@
 import ProviderCredentials from "./features/ProviderCredentials";
 import DisplayControls from "./components/DisplayControls";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import {
+  lazy,
+  Suspense,
+  useEffect,
+  useRef,
+  useState,
+  type FormEvent,
+} from "react";
 import { api, desktopAvailable } from "./services/api";
 import {
   initialQuery,
@@ -11,27 +18,23 @@ import {
 import KeywordBuilder from "./features/KeywordBuilder";
 import CitationMap from "./features/CitationMap";
 import Timeline from "./features/Timeline";
-import Datasets from "./features/Datasets";
-import EvidenceSearch from "./features/EvidenceSearch";
-import Monitoring from "./features/Monitoring";
 import {
   download,
   exportPublications,
   type ExportFormat,
 } from "./services/export";
 import PublicationDetail from "./components/PublicationDetail";
+const LiteratureAnalysis = lazy(() => import("./features/LiteratureAnalysis"));
 const navigation = [
   "Discover",
   "Citation Map",
   "Timeline",
   "Library",
-  "Datasets",
-  "Evidence Search",
-  "Monitoring",
+  "Literature Analysis",
   "Settings",
 ] as const;
 type Page = (typeof navigation)[number];
-const symbols = ["⌕", "◎", "▥", "▤", "▦", "◇", "◷", "⚙"];
+const symbols = ["⌕", "◎", "▥", "▤", "▦", "⚙"];
 export default function App() {
   const [page, setPage] = useState<Page>("Discover");
   const [collapsed, setCollapsed] = useState(false);
@@ -52,21 +55,6 @@ export default function App() {
       else next.set(p.id, p);
       return next;
     });
-  }
-  async function monitorSearch() {
-    try {
-      await api.saveMonitor({
-        id: crypto.randomUUID(),
-        query: { ...submitted, snapshot_id: null, page: 1, sort: "date" },
-        seen: [],
-        checked_at: null,
-      });
-      setNotice(
-        "Search saved. Open Monitoring to record a baseline and check for new papers.",
-      );
-    } catch (e) {
-      setError(String(e));
-    }
   }
   const [busy, setBusy] = useState(false);
   const [saving, setSaving] = useState(false);
@@ -475,9 +463,6 @@ export default function App() {
               )}
               {page === "Discover" && result && (
                 <div className="toolbar">
-                  <button disabled={busy} onClick={() => void monitorSearch()}>
-                    Monitor this search
-                  </button>
                   <button
                     disabled={busy}
                     onClick={() =>
@@ -542,12 +527,6 @@ export default function App() {
                     }}
                   >
                     Download selected
-                  </button>
-                  <button
-                    disabled={!chosen.size}
-                    onClick={() => navigate("Evidence Search")}
-                  >
-                    Search selected evidence
                   </button>
                 </div>
               )}
@@ -784,12 +763,12 @@ export default function App() {
             <CitationMap seed={seed} theme={theme} />
           ) : page === "Timeline" ? (
             <Timeline theme={theme} />
-          ) : page === "Datasets" ? (
-            <Datasets />
-          ) : page === "Evidence Search" ? (
-            <EvidenceSearch selection={[...chosen.values()]} />
-          ) : page === "Monitoring" ? (
-            <Monitoring />
+          ) : page === "Literature Analysis" ? (
+            <Suspense
+              fallback={<p role="status">Loading literature analysis…</p>}
+            >
+              <LiteratureAnalysis />
+            </Suspense>
           ) : page === "Settings" ? (
             <section className="settings">
               <h2>Workspace preferences</h2>
@@ -805,11 +784,10 @@ export default function App() {
               </label>
               <h3>Privacy & storage</h3>
               <p>
-                No telemetry. No AI uploads. Selected publication and dataset
-                providers receive your searches; citation exploration sends
-                OpenAlex work identifiers. The desktop application stores saved
-                metadata and a one-hour search cache in its application-data
-                directory.
+                No telemetry. No AI uploads. Selected publication providers
+                receive your searches; citation exploration sends OpenAlex work
+                identifiers. The desktop application stores saved metadata and a
+                one-hour search cache in its application-data directory.
               </p>
               <p>
                 Search results are cached for up to one hour; citation data for

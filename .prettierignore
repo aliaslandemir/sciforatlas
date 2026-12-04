@@ -4,3 +4,6 @@ target
 Cargo.lock
 package-lock.json
 src-tauri/gen
+
+# Local user document corpus
+src-tauri/analysethis/

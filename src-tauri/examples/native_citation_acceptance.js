@@ -41,29 +41,12 @@
       () => document.body.textContent.includes("Saved to your local library."),
       "save searched publication",
     );
-    button("Monitor this search").click();
-    await wait(
-      () => document.body.textContent.includes("Search saved."),
-      "save search",
-    );
     button("Library").click();
     await wait(() => document.querySelector(".title-button"), "saved library");
-    button("Select this page").click();
-    button("Search selected evidence").click();
-    await wait(() => button("Find evidence"), "evidence view");
-    setInput(document.querySelector('input[maxlength="1000"]'), "open access");
-    await new Promise((r) => setTimeout(r, 100));
-    button("Find evidence").click();
-    await wait(() => document.querySelector("blockquote"), "selected evidence");
     button("Timeline").click();
     await wait(() => document.querySelector("tbody tr"), "library timeline");
-    button("Monitoring").click();
-    await wait(() => button("Check now"), "persisted saved search");
-    button("Datasets").click();
-    await wait(
-      () => document.querySelector('[aria-label="Search datasets"]'),
-      "dataset view",
-    );
+    button("Literature Analysis").click();
+    await wait(() => button("Select input folder"), "local documents view");
     button("Settings").click();
     await wait(() => button("Use saved key"), "credential settings");
     document.querySelector('[aria-label="Toggle color theme"]').click();
@@ -73,7 +56,7 @@
     );
     document.querySelector('[aria-label="Toggle color theme"]').click();
     await report(
-      "PASS: discovery, save, library, selected Evidence Search, timeline, saved search, dataset/settings pages and theme toggle.",
+      "PASS: discovery, save, library, timeline, literature/settings pages and theme toggle.",
     );
     button("Citation Map").click();
     await wait(

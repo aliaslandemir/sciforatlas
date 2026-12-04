@@ -1,6 +1,6 @@
 //! Opt-in native UI acceptance. Requires the Vite dev server; uses real provider APIs
 //! and an isolated temporary SQLite directory. No test hooks enter the production binary.
-use sciforatlas_core::{application, citations, credentials, datasets, domain};
+use sciforatlas_core::{application, citations, credentials, domain, literature};
 #[path = "../src/commands/mod.rs"]
 mod commands;
 #[tauri::command]
@@ -20,6 +20,9 @@ fn main() {
     tauri::Builder::default()
         .plugin(tauri_plugin_dialog::init())
         .manage(state)
+        .manage(literature::commands::State::new(
+            directory.path().join("native.db"),
+        ))
         .invoke_handler(tauri::generate_handler![
             commands::search_publications,
             commands::cancel_search,
@@ -27,14 +30,15 @@ fn main() {
             commands::list_library,
             commands::remove_publication,
             commands::explore_citations,
-            commands::search_datasets,
-            commands::list_monitors,
-            commands::save_monitor,
-            commands::remove_monitor,
             commands::export_file,
             commands::library_timeline,
             commands::credential_status,
             commands::configure_credential,
+            literature::commands::literature_folder,
+            literature::commands::literature_result,
+            literature::commands::literature_progress,
+            literature::commands::literature_run,
+            literature::commands::literature_cancel,
             native_report
         ])
         .on_page_load(|webview, payload| {

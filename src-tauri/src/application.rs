@@ -12,7 +12,6 @@ use tokio_util::sync::CancellationToken;
 
 pub struct AppState {
     db: Arc<Mutex<Database>>,
-    pub research_slots: tokio::sync::Semaphore,
     pub research_http: crate::providers::http::Http,
     provider: Arc<dyn PublicationProvider>,
     citation_gate: tokio::sync::Mutex<()>,
@@ -23,7 +22,6 @@ pub struct AppState {
 impl AppState {
     pub fn new(path: &Path) -> Result<Self, String> {
         Ok(Self {
-            research_slots: tokio::sync::Semaphore::new(4),
             research_http: crate::providers::http::Http::new()?,
             db: Arc::new(Mutex::new(Database::open(path)?)),
             provider: Arc::new(Unified::new()?),
@@ -192,16 +190,6 @@ pub async fn list_library(
 }
 pub async fn remove_publication(state: &AppState, id: String) -> Result<(), String> {
     database_task(state.db.clone(), move |db| db.remove(&id)).await
-}
-
-pub async fn list_monitors(state: &AppState) -> Result<Vec<crate::domain::Monitor>, String> {
-    database_task(state.db.clone(), |db| db.list_monitors()).await
-}
-pub async fn save_monitor(state: &AppState, monitor: crate::domain::Monitor) -> Result<(), String> {
-    database_task(state.db.clone(), move |db| db.save_monitor(&monitor)).await
-}
-pub async fn remove_monitor(state: &AppState, id: String) -> Result<(), String> {
-    database_task(state.db.clone(), move |db| db.remove_monitor(&id)).await
 }
 
 pub async fn library_timeline(
@@ -476,7 +464,7 @@ mod tests {
         async fn search(&self, _: &SearchQuery) -> Result<SearchResult, String> {
             self.calls.fetch_add(1, Ordering::SeqCst);
             let p = crate::providers::openalex::normalize(
-                &serde_json::from_str(include_str!("../../tests/fixtures/openalex.json")).unwrap(),
+                &serde_json::from_str(include_str!("../tests/fixtures/openalex.json")).unwrap(),
                 "now",
             )
             .unwrap();

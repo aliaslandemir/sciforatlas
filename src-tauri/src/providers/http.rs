@@ -80,14 +80,7 @@ impl Http {
     ) -> Result<Value, String> {
         let host = url.host_str().ok_or("Provider host missing.")?.to_owned();
         if url.scheme() != "https"
-            || ![
-                "api.openalex.org",
-                "api.crossref.org",
-                "www.ebi.ac.uk",
-                "api.datacite.org",
-                "zenodo.org",
-            ]
-            .contains(&host.as_str())
+            || !["api.openalex.org", "api.crossref.org", "www.ebi.ac.uk"].contains(&host.as_str())
         {
             return Err("Unsupported provider endpoint.".into());
         }

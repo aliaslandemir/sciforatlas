@@ -22,6 +22,16 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "aes",
+    "version": "0.9.4",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "fc794e17e5ea939c06f1fd8b390a080d28cf5161abfc21926608649a288c8674"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "ahash",
     "version": "0.8.14",
     "license": "MIT OR Apache-2.0",
@@ -43,11 +53,27 @@
   {
     "ecosystem": "cargo",
     "name": "alloc-no-stdlib",
+    "version": "2.0.4",
+    "license": "BSD-3-Clause",
+    "notices": [
+      "6c91ec82929f91ffa341a9928e5c98b44767c6a1bb8d7789edad88d3fa5681af"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "alloc-no-stdlib",
     "version": "3.0.0",
     "license": "BSD-3-Clause",
     "notices": [
       "6c91ec82929f91ffa341a9928e5c98b44767c6a1bb8d7789edad88d3fa5681af"
     ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "alloc-stdlib",
+    "version": "0.2.4",
+    "license": "BSD-3-Clause",
+    "notices": []
   },
   {
     "ecosystem": "cargo",
@@ -68,12 +94,72 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "anstream",
+    "version": "1.0.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "anstyle-parse",
+    "version": "1.0.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "anstyle-query",
+    "version": "1.1.6",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "anstyle-wincon",
+    "version": "3.0.12",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "anstyle",
+    "version": "1.0.15",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "anyhow",
     "version": "1.0.105",
     "license": "MIT OR Apache-2.0",
     "notices": [
       "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
       "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "arrayvec",
+    "version": "0.7.9",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "92c666480f818e051a4c16f0d8d29d1cc47fc5abaa6e89c681e5024dd6291e7c"
     ]
   },
   {
@@ -298,6 +384,17 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "blake3",
+    "version": "1.8.9",
+    "license": "CC0-1.0 OR Apache-2.0 OR Apache-2.0 WITH LLVM-exception",
+    "notices": [
+      "fb348df332f3295b6c6fc936faa79085cace80c9e1a346c6b87aebc22034d54b",
+      "75b396e3689108564f147a799cfbbc64238404547eec3fc486ec5bdcd4efd86c",
+      "6d489af6292662d9e36d34ce49423784984a5f6e41d7b58f49b01264df59fa03"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "block-buffer",
     "version": "0.10.4",
     "license": "MIT OR Apache-2.0",
@@ -328,6 +425,16 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "block-padding",
+    "version": "0.4.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "775a3e20a9af7160992745230472e424f6a82c1ea17801107e5375bebd431db6"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "block2",
     "version": "0.6.2",
     "license": "MIT",
@@ -341,6 +448,15 @@
     "notices": [
       "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
       "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "brotli-decompressor",
+    "version": "5.0.3",
+    "license": "BSD-3-Clause/MIT",
+    "notices": [
+      "6c91ec82929f91ffa341a9928e5c98b44767c6a1bb8d7789edad88d3fa5681af"
     ]
   },
   {
@@ -481,6 +597,16 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "cbc",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "f3bd9e2e7745e49db37c28033e4da290df8cf528aa21369d6861699804c5e5dd"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "cc",
     "version": "1.11.3",
     "license": "MIT OR Apache-2.0",
@@ -567,6 +693,26 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "cipher",
+    "version": "0.5.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "28afb21f14a032a5639ae9995094d1946e7c5b593eb5d1e935f0c5af5eb03e69"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "colorchoice",
+    "version": "1.0.6",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "combine",
     "version": "4.6.9",
     "license": "MIT",
@@ -596,12 +742,33 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "constant_time_eq",
+    "version": "0.6.2",
+    "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+    "notices": [
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
+      "6d489af6292662d9e36d34ce49423784984a5f6e41d7b58f49b01264df59fa03",
+      "ee3c852dd133c6ca1b6cda37eff0ffd114fe179b91970dc63c51fcb229b48ef2"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "cookie",
     "version": "0.18.3",
     "license": "MIT OR Apache-2.0",
     "notices": [
       "c859d211879e327ddaf0d0956e4e4e09b0c18bdbd895b033d5be627f0af3b64f",
       "47c8d25246e6cb7b53b7992247a5f3bd181ef782526b19e220ad7e7e05797ae0"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "core_detect",
+    "version": "1.0.0",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "57895cdbc8febf233f2296b27ee98593e57f974896a4216b4a9629f5bd953f1d"
     ]
   },
   {
@@ -657,6 +824,16 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "cpubits",
+    "version": "0.1.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "34a493355890ad703595a715cc2dde4524fcf11c2df8b2f28dbe6ee7ffde8826"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "cpufeatures",
     "version": "0.2.17",
     "license": "MIT OR Apache-2.0",
@@ -694,6 +871,26 @@
       "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
       "5a7d13c6710cdec29e74eb3172b80712049c34099ab7259661ada051fc90777b",
       "d10fa7c720bcb4daad01d60873373dc82a099cb71dde5d143e8d7f6b99325e2e"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "crossbeam-deque",
+    "version": "0.8.8",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "5a7d13c6710cdec29e74eb3172b80712049c34099ab7259661ada051fc90777b"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "crossbeam-epoch",
+    "version": "0.9.21",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "5a7d13c6710cdec29e74eb3172b80712049c34099ab7259661ada051fc90777b"
     ]
   },
   {
@@ -977,6 +1174,26 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "ecb",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "bf1efbbc61d7bbee5f6b2f2783e7e253750d616ff684fd709e364b954feec6e6"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "either",
+    "version": "1.19.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "fdd1c2117bcf8157d1d013d0953c0a7e6e5fab73df9e36773cd77634428568eb"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "embed_plist",
     "version": "1.2.2",
     "license": "MIT OR Apache-2.0",
@@ -992,6 +1209,18 @@
     "license": "MIT",
     "notices": [
       "c4be15bd543af19231ce7866442f74e8e4f226f1f409f40829279ed8f4a1a27f"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "encoding_rs",
+    "version": "0.8.44",
+    "license": "(Apache-2.0 OR MIT) AND BSD-3-Clause",
+    "notices": [
+      "1961703c278284db0ba353f5cfb2f3e2b1c1f584a2791db44aacfe7d78656f70",
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "7dc2f64024477c92b147ae4a93bbcef90031b33ba0de6a84bd570d59e6c0688b",
+      "b1d6d97b0476a82862312e776bd4f2b902fb6c53e46f28166ccd2f63b17d4f8a"
     ]
   },
   {
@@ -1021,6 +1250,26 @@
     "notices": [
       "1f6efa554fb0411e6e32c720076b20e046098431637e70a6b6842e662fed6015",
       "de561d2b653aaad47bbf13147692d4f9286e545021f27b46affb44cc0df88c65"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "env_filter",
+    "version": "2.1.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "env_logger",
+    "version": "0.11.12",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "9b689eac99cd74074238eacc6355aa7f26971ad99fcef4a2fa0fdb1c80407a3a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
     ]
   },
   {
@@ -1814,6 +2063,20 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "include_dir_macros",
+    "version": "0.7.4",
+    "license": "MIT",
+    "notices": []
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "include_dir",
+    "version": "0.7.4",
+    "license": "MIT",
+    "notices": []
+  },
+  {
+    "ecosystem": "cargo",
     "name": "indexmap",
     "version": "1.9.3",
     "license": "Apache-2.0 OR MIT",
@@ -1853,12 +2116,32 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "inout",
+    "version": "0.2.6",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "13ec53eb1d4da14c52f193cbd1263d856ff39a7755e6d782ad2ab30e4d1154de"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "ipnet",
     "version": "2.12.2",
     "license": "MIT OR Apache-2.0",
     "notices": [
       "9d8e882729a53481b83a5fba9da762bec38a289be159690c607a5375778331ee",
       "c935506fff2ef821003680006758f03bd869f1ae051b11c5879a0c24b0c07ecf"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "is_terminal_polyfill",
+    "version": "1.70.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
     ]
   },
   {
@@ -2193,6 +2476,15 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "lopdf",
+    "version": "0.45.0",
+    "license": "MIT",
+    "notices": [
+      "acd31f1bfb5aa002e9de4faf3783f88fae4d2dca9b7021e0db31177276adeb5b"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "lru-slab",
     "version": "0.1.3",
     "license": "MIT OR Apache-2.0 OR Zlib",
@@ -2220,6 +2512,16 @@
     "notices": [
       "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
       "35af0fd883383c93182e1905fcfab6ee99d70fdc34254ab8da24b9c8ac2e69f1"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "md-5",
+    "version": "0.11.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
+      "535a6aa345e8622e7a5cfd384e0c812d67f9c8f8f49f8b8369565fcb98c547fe"
     ]
   },
   {
@@ -2297,6 +2599,17 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "multiversion_no_op",
+    "version": "1.0.0",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "e08d6d9195b9428a64353f1392fb44c0acdf9cb5bdab00d1daa7b9a41bcd77fb",
+      "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
+      "7dc2f64024477c92b147ae4a93bbcef90031b33ba0de6a84bd570d59e6c0688b"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "ndk-context",
     "version": "0.1.1",
     "license": "MIT OR Apache-2.0",
@@ -2332,6 +2645,15 @@
     "license": "MIT",
     "notices": [
       "b9b039b5058cfe9680025ca12f8591df832666baef9f469ea8ba24e73a7fee60"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "nom",
+    "version": "8.0.0",
+    "license": "MIT",
+    "notices": [
+      "e9f8a16f9ed6671fc411c5eb0d6c663b2da3d5ba0a4591ef0409688842903397"
     ]
   },
   {
@@ -2557,6 +2879,16 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "once_cell_polyfill",
+    "version": "1.70.2",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "4498464c2864825d7bb4c83e2ac4e9dbb533d49964fbf218c24f8d44ee4e87a9"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "once_cell",
     "version": "1.21.4",
     "license": "MIT OR Apache-2.0",
@@ -2632,6 +2964,15 @@
       "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
       "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
       "c43e20176655c7a74c12af7470b65065fac4c81cfd511c69520fcc7f738a3f91"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "pdf-inspector",
+    "version": "1.27.2",
+    "license": "MIT",
+    "notices": [
+      "8d074e4c9b346befe76bb724579b17531fd90525b6a68b803000d8789587fd82"
     ]
   },
   {
@@ -2913,6 +3254,15 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "pulldown-cmark",
+    "version": "0.13.6",
+    "license": "MIT",
+    "notices": [
+      "bef062f5b1d5daaed70df06859eca2a556109195fc6f97fdb95a769875fabfef"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "quick-xml",
     "version": "0.42.0",
     "license": "MIT",
@@ -3042,6 +3392,16 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "rangemap",
+    "version": "1.9.0",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "669312b448b7003fca62f652674aeffed003e75ca2b840236cf09ba7d3d681e6",
+      "d67de7009d65e41eaf4e0a629fb2017f3771a4d179eb31eb05b9e8bde49fd7e1"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "raw-window-handle",
     "version": "0.6.2",
     "license": "MIT OR Apache-2.0 OR Zlib",
@@ -3049,6 +3409,26 @@
       "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
       "aa69fda6dd940f9fd2a7dcd6154bfc6f8e17f582794baf366e81004b01cc7f85",
       "81976b4834c3cbdd402a84b6592c03d5c3cecfc9f904c1d8baeae55ccbadf684"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "rayon-core",
+    "version": "1.13.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "9e0027807b0c548ac1df1bd85fe0d72da6665498b06ebf8a64d5cb841f39fcef"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "rayon",
+    "version": "1.12.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "9e0027807b0c548ac1df1bd85fe0d72da6665498b06ebf8a64d5cb841f39fcef"
     ]
   },
   {
@@ -3591,6 +3971,16 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "simdutf8",
+    "version": "0.1.5",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
+      "1847e0e0698142ed4347c1441a9fa81c8fbddd44b1d8bbcd5e3647f991759d7f"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "siphasher",
     "version": "1.0.4",
     "license": "MIT OR Apache-2.0",
@@ -3727,6 +4117,16 @@
     "notices": [
       "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
       "3bfacc197ff245b6217891d481f11cf9be791a06baa086ba1f80c80a2273e947"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "stringprep",
+    "version": "0.1.5",
+    "license": "MIT/Apache-2.0",
+    "notices": [
+      "6dc0e068dcf3a5bc8e054205b85b7720e1d49265bbc64bf515d2cf79197df69a",
+      "c881b8347510cf9ffd0dc7b931ff1bd82af0d676ee0be0e38be34859cd233ce0"
     ]
   },
   {
@@ -4275,6 +4675,16 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "ttf-parser",
+    "version": "0.25.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "0b3a181cccee1c281218857e56a4bbb3709f795f1353150002db51a8704bc1c5"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "typeid",
     "version": "1.0.3",
     "license": "MIT OR Apache-2.0",
@@ -4305,6 +4715,27 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "unicase",
+    "version": "2.10.0",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "05f344491a7d18e1a3188acbddf6f921284cb192e49d16391128d453000468ff"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unicode-bidi",
+    "version": "0.3.18",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "7c7940368dc9f42d4f9f428662ee2117ec490b32de45382eab47805e1280a754",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "033a9383ff21d1e4811d98dd2e0081b0ba0d9c9a31d6c7ba9e63e3488479bf29"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
     "name": "unicode-ident",
     "version": "1.0.27",
     "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
@@ -4312,6 +4743,30 @@
       "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
       "30fefc3a7d6a0041541858293bcbea2dde4caa4c0a5802f996a7f7e8c0085652",
       "361d7912957842f2ce61c774b14afba41ae91df84882982e6f7e749e01c07c91"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unicode-normalization",
+    "version": "0.1.26",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "notices": [
+      "20cec30ad77804372faa6c82e5a1a4be426a75e32808a159ef646c2037649071",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "033a9383ff21d1e4811d98dd2e0081b0ba0d9c9a31d6c7ba9e63e3488479bf29",
+      "361d7912957842f2ce61c774b14afba41ae91df84882982e6f7e749e01c07c91"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "unicode-properties",
+    "version": "0.1.5",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "notices": [
+      "20cec30ad77804372faa6c82e5a1a4be426a75e32808a159ef646c2037649071",
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "033a9383ff21d1e4811d98dd2e0081b0ba0d9c9a31d6c7ba9e63e3488479bf29",
+      "8fa201617d2c10c64205a88903dfac046417e6b95748e36b492026fbc38c5b94"
     ]
   },
   {
@@ -4373,6 +4828,16 @@
       "76c0e37c107dd35a99628d1c9817a685668b89d1c2a465d0d898bacd7eb94475",
       "283ea6cc2997a1a70da0049e09adf9317bb60ca1b51279b65196b83a69e1996b",
       "7dc2f64024477c92b147ae4a93bbcef90031b33ba0de6a84bd570d59e6c0688b"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "utf8parse",
+    "version": "0.2.2",
+    "license": "Apache-2.0 OR MIT",
+    "notices": [
+      "85ad950cce8752f716dbf49be95b2639172cb49f291336d57f1fdc9989e38179",
+      "db2c904eb5685e69d3ea20f1f8187c8ed82b44077221fd99c4a68234739de941"
     ]
   },
   {
@@ -4630,6 +5095,16 @@
     "version": "0.39.1",
     "license": "MIT",
     "notices": []
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "weezl",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "notices": [
+      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
+      "603c83c4c200b7a9119c10f2e9f793d7f67a7b982682fd86a646f167a5e96efb"
+    ]
   },
   {
     "ecosystem": "cargo",

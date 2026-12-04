@@ -3,7 +3,7 @@ use rusqlite::{params, Connection, OptionalExtension};
 use std::path::Path;
 
 pub struct Database {
-    connection: Connection,
+    pub(crate) connection: Connection,
 }
 type DbResult<T> = Result<T, String>;
 impl Database {
@@ -18,7 +18,7 @@ impl Database {
         let version: u32 = connection
             .query_row("PRAGMA user_version", [], |r| r.get(0))
             .map_err(|e| e.to_string())?;
-        if version > 4 {
+        if version > 5 {
             return Err(
                 "This library was created by a newer sciforatlas version. Upgrade the application."
                     .into(),
@@ -67,6 +67,14 @@ impl Database {
             connection
                 .execute_batch("COMMIT;")
                 .map_err(|e| e.to_string())?;
+        }
+        if version < 5 {
+            let tx = connection
+                .unchecked_transaction()
+                .map_err(|e| e.to_string())?;
+            tx.execute_batch(include_str!("../../migrations/005_literature.sql"))
+                .map_err(|e| e.to_string())?;
+            tx.commit().map_err(|e| e.to_string())?;
         }
         Ok(Self { connection })
     }
@@ -218,51 +226,6 @@ impl Database {
             cached: false,
         })
     }
-    pub fn list_monitors(&self) -> DbResult<Vec<crate::domain::Monitor>> {
-        let mut statement = self
-            .connection
-            .prepare("SELECT payload FROM saved_searches ORDER BY id")
-            .map_err(|e| e.to_string())?;
-        let rows = statement
-            .query_map([], |r| r.get::<_, String>(0))
-            .map_err(|e| e.to_string())?;
-        rows.map(|r| {
-            serde_json::from_str(&r.map_err(|e| e.to_string())?).map_err(|e| e.to_string())
-        })
-        .collect()
-    }
-    pub fn save_monitor(&self, monitor: &crate::domain::Monitor) -> DbResult<()> {
-        monitor.query.validate()?;
-        if uuid::Uuid::parse_str(&monitor.id).is_err()
-            || monitor.seen.len() > 1000
-            || monitor.seen.iter().any(|s| s.len() > 1000)
-            || monitor
-                .checked_at
-                .as_ref()
-                .is_some_and(|s| chrono::DateTime::parse_from_rfc3339(s).is_err())
-        {
-            return Err("Invalid saved search.".into());
-        }
-        let count: u32 = self
-            .connection
-            .query_row(
-                "SELECT count(*) FROM saved_searches WHERE id<>?1",
-                [&monitor.id],
-                |r| r.get(0),
-            )
-            .map_err(|e| e.to_string())?;
-        if count >= 100 {
-            return Err("Saved search limit: 100. Remove an old search first.".into());
-        }
-        self.connection.execute("INSERT INTO saved_searches(id,payload) VALUES(?1,?2) ON CONFLICT(id) DO UPDATE SET payload=excluded.payload",params![monitor.id,serde_json::to_string(monitor).map_err(|e|e.to_string())?]).map_err(|e|e.to_string())?;
-        Ok(())
-    }
-    pub fn remove_monitor(&self, id: &str) -> DbResult<()> {
-        self.connection
-            .execute("DELETE FROM saved_searches WHERE id=?1", [id])
-            .map_err(|e| e.to_string())?;
-        Ok(())
-    }
     pub fn remove(&self, id: &str) -> DbResult<()> {
         self.connection
             .execute("DELETE FROM publications WHERE id=?1", [id])
@@ -315,7 +278,7 @@ mod tests {
     use super::*;
     fn fixture() -> Publication {
         crate::providers::openalex::normalize(
-            &serde_json::from_str(include_str!("../../../tests/fixtures/openalex.json")).unwrap(),
+            &serde_json::from_str(include_str!("../../tests/fixtures/openalex.json")).unwrap(),
             "2026-11-25T00:00:00Z",
         )
         .unwrap()
@@ -377,7 +340,7 @@ mod tests {
         let mut db = Database::open(&path).unwrap();
         let id = db.save(fixture()).unwrap();
         db.connection
-            .execute_batch("DROP TABLE citation_cache; PRAGMA user_version=3;")
+            .execute_batch("DROP TABLE citation_cache; DROP TABLE literature_articles; DROP TABLE literature_conversions; DROP TABLE literature_last_articles; DROP TABLE literature_report; ALTER TABLE archived_saved_searches RENAME TO saved_searches; PRAGMA user_version=3;")
             .unwrap();
         drop(db);
         let db = Database::open(&path).unwrap();
@@ -425,37 +388,5 @@ mod tests {
             .unwrap();
         drop(db);
         assert!(Database::open(&path).is_err());
-    }
-}
-
-#[cfg(test)]
-mod monitor_tests {
-    use super::*;
-    #[test]
-    fn migrates_v1_and_persists_saved_search_baselines() {
-        let dir = tempfile::tempdir().unwrap();
-        let path = dir.path().join("test.db");
-        let connection = Connection::open(&path).unwrap();
-        connection
-            .execute_batch(include_str!("../../migrations/001_initial.sql"))
-            .unwrap();
-        drop(connection);
-        let query=serde_json::from_str(r#"{"text":"forest","page":1,"per_page":25,"year_from":null,"year_to":null,"min_citations":null,"max_citations":null,"open_access":false,"sort":"date"}"#).unwrap();
-        let monitor = crate::domain::Monitor {
-            id: uuid::Uuid::new_v4().to_string(),
-            query,
-            seen: vec!["10.1234/test".into()],
-            checked_at: Some("2026-11-25T00:00:00Z".into()),
-        };
-        let db = Database::open(&path).unwrap();
-        db.save_monitor(&monitor).unwrap();
-        drop(db);
-        let db = Database::open(&path).unwrap();
-        let saved = db.list_monitors().unwrap();
-        assert_eq!(saved.len(), 1);
-        assert_eq!(saved[0].seen, monitor.seen);
-        assert_eq!(saved[0].query.providers, vec!["OpenAlex"]);
-        db.remove_monitor(&monitor.id).unwrap();
-        assert!(db.list_monitors().unwrap().is_empty());
     }
 }

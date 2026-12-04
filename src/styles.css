@@ -1126,3 +1126,45 @@ th {
 .citation-budgets {
   margin-top: 16px;
 }
+
+.literature > label {
+  display: block;
+  margin: 12px 0;
+}
+.literature label input:not([type="checkbox"]),
+.literature label select {
+  margin-left: 12px;
+  max-width: 90%;
+}
+.literature blockquote {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-left: 3px solid #298b83;
+  padding-left: 16px;
+}
+.literature details {
+  margin: 12px 0;
+}
+.literature-charts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(360px, 1fr));
+  gap: 16px;
+}
+.literature-figure {
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+.literature-figure svg {
+  width: 100%;
+  height: auto;
+}
+.literature-figure figcaption {
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+.literature [role="tab"][aria-selected="true"] {
+  background: #267e78;
+  color: white;
+}

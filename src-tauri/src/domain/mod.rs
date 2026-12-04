@@ -218,14 +218,6 @@ pub struct ProviderStatus {
     pub error: Option<String>,
 }
 
-#[derive(Debug, Clone, Serialize, Deserialize)]
-pub struct Monitor {
-    pub id: String,
-    pub query: SearchQuery,
-    pub seen: Vec<String>,
-    pub checked_at: Option<String>,
-}
-
 #[derive(Debug, Serialize, Deserialize)]
 pub struct YearCount {
     pub year: Option<u16>,

@@ -194,7 +194,7 @@ mod tests {
     #[test]
     fn fixture_missing_is_not_zero() {
         let v: Value =
-            serde_json::from_str(include_str!("../../../tests/fixtures/openalex.json")).unwrap();
+            serde_json::from_str(include_str!("../../tests/fixtures/openalex.json")).unwrap();
         let p = normalize(&v, "2026-11-25T00:00:00Z").unwrap();
         assert_eq!(p.citations, None);
         assert_eq!(p.is_oa, Some(false));
@@ -205,7 +205,7 @@ mod tests {
     #[test]
     fn publication_dates_preserve_missing_and_valid_values() {
         let mut v: Value =
-            serde_json::from_str(include_str!("../../../tests/fixtures/openalex.json")).unwrap();
+            serde_json::from_str(include_str!("../../tests/fixtures/openalex.json")).unwrap();
         v["publication_date"] = serde_json::json!("2020-02-29");
         assert_eq!(
             normalize(&v, "now").unwrap().publication_date.as_deref(),
@@ -229,7 +229,7 @@ mod tests {
     #[test]
     fn field_normalized_metrics_preserve_zero_and_reject_invalid_values() {
         let mut v: Value =
-            serde_json::from_str(include_str!("../../../tests/fixtures/openalex.json")).unwrap();
+            serde_json::from_str(include_str!("../../tests/fixtures/openalex.json")).unwrap();
         assert!(normalize(&v, "now").unwrap().research_metrics.is_none());
         v["fwci"] = serde_json::json!(0);
         v["citation_normalized_percentile"] = serde_json::json!({"value":0.75});

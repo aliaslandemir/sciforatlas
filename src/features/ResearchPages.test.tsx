@@ -1,18 +1,12 @@
 import { beforeEach, expect, it, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import Datasets from "./Datasets";
-import Monitoring from "./Monitoring";
 import CitationMap from "./CitationMap";
 import Timeline from "./Timeline";
 import { api } from "../services/api";
-import { initialQuery, type Publication, type DatasetResult } from "../types";
+import { type Publication } from "../types";
 vi.mock("../services/api", () => ({
   safeUrl: (s: string | null) => (s?.startsWith("https://") ? s : undefined),
   api: {
-    datasets: vi.fn(),
-    monitors: vi.fn(),
-    saveMonitor: vi.fn(),
-    removeMonitor: vi.fn(),
     search: vi.fn(),
     save: vi.fn(),
     graph: vi.fn(),
@@ -45,87 +39,6 @@ const paper: Publication = {
   retrieved_at: "2026-11-25T00:00:00Z",
 };
 beforeEach(() => vi.clearAllMocks());
-it("shows dataset license and ignores cancelled late responses", async () => {
-  const result: DatasetResult = {
-    datasets: [
-      {
-        id: "data",
-        title: "Fixture dataset",
-        description: null,
-        authors: [],
-        year: null,
-        repository: null,
-        doi: null,
-        url: "javascript:alert(1)",
-        license: null,
-        formats: [],
-        sizes: [],
-        related_identifiers: [],
-        source: "DataCite",
-        retrieved_at: "now",
-      },
-    ],
-    total: 1,
-    page: 1,
-  };
-  vi.mocked(api.datasets).mockResolvedValueOnce(result);
-  render(<Datasets />);
-  fireEvent.change(screen.getByLabelText("Search datasets"), {
-    target: { value: "forest" },
-  });
-  fireEvent.click(screen.getByRole("button", { name: "Search datasets" }));
-  await screen.findByText("Fixture dataset");
-  expect(
-    screen.getByText(/Not supplied — inspect repository/),
-  ).toBeInTheDocument();
-  expect(screen.queryByRole("link")).not.toBeInTheDocument();
-  let resolve!: (r: DatasetResult) => void;
-  vi.mocked(api.datasets).mockReturnValueOnce(
-    new Promise((r) => {
-      resolve = r;
-    }),
-  );
-  fireEvent.click(screen.getByRole("button", { name: "Search datasets" }));
-  fireEvent.click(screen.getByRole("button", { name: "Cancel view" }));
-  resolve({ ...result, datasets: [] });
-  await waitFor(() =>
-    expect(screen.getByText("Fixture dataset")).toBeInTheDocument(),
-  );
-});
-it("persists monitoring baselines and refuses partial-failure updates", async () => {
-  const monitor = {
-    id: "monitor",
-    query: initialQuery,
-    seen: [],
-    checked_at: null,
-  };
-  vi.mocked(api.monitors).mockResolvedValue([monitor]);
-  vi.mocked(api.saveMonitor).mockResolvedValue();
-  vi.mocked(api.search).mockResolvedValue({
-    publications: [paper],
-    total: 1,
-    page: 1,
-    per_page: 25,
-    cached: false,
-  });
-  render(<Monitoring />);
-  fireEvent.click(await screen.findByRole("button", { name: "Check now" }));
-  await screen.findByText(/Baseline recorded/);
-  expect(api.saveMonitor).toHaveBeenCalledWith(
-    expect.objectContaining({ seen: [paper.provider_id] }),
-  );
-  vi.mocked(api.search).mockResolvedValue({
-    publications: [],
-    total: 0,
-    page: 1,
-    per_page: 25,
-    cached: false,
-    statuses: [{ provider: "OpenAlex", error: "offline" }],
-  });
-  fireEvent.click(screen.getByRole("button", { name: "Check now" }));
-  await screen.findByRole("alert");
-  expect(api.saveMonitor).toHaveBeenCalledTimes(1);
-});
 it("explores a citation seed with explicit bounds and provenance", async () => {
   vi.mocked(api.graph).mockResolvedValue({
     publications: [paper],
