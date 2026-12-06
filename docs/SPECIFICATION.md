@@ -2,9 +2,7 @@
 
 ## 1. Project location
 
-```text
-\\wsl$\Ubuntu-24.04\home\ali\projects\sciforatlas
-```
+Work from the sciforatlas repository root.
 
 Existing stack: Rust, Tauri, React, TypeScript and SQLite.
 

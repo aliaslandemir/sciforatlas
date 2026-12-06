@@ -32,16 +32,6 @@
   },
   {
     "ecosystem": "cargo",
-    "name": "ahash",
-    "version": "0.8.14",
-    "license": "MIT OR Apache-2.0",
-    "notices": [
-      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
-      "d03325792f3dbc2674fb489cc812dc0e792f4c627a660275ebabe1d9a229de62"
-    ]
-  },
-  {
-    "ecosystem": "cargo",
     "name": "aho-corasick",
     "version": "1.1.5",
     "license": "Unlicense OR MIT",
@@ -1756,16 +1746,6 @@
   {
     "ecosystem": "cargo",
     "name": "hashbrown",
-    "version": "0.14.5",
-    "license": "MIT OR Apache-2.0",
-    "notices": [
-      "954f335b8baf5e1a5748b3a1bf6eeb2ec0b28ae19813f02063d64be005765a76",
-      "ae9791f02f2bbe0ce17b434753af97be6e5284b6f8e9f22db3c1f0f11b2e015a"
-    ]
-  },
-  {
-    "ecosystem": "cargo",
-    "name": "hashbrown",
     "version": "0.17.2",
     "license": "MIT OR Apache-2.0",
     "notices": [
@@ -1776,7 +1756,7 @@
   {
     "ecosystem": "cargo",
     "name": "hashlink",
-    "version": "0.9.1",
+    "version": "0.12.2",
     "license": "MIT OR Apache-2.0",
     "notices": [
       "7e1b38c60796dd9949d6f26bd124e353a4a709b70e90810e2608f30195454da0",
@@ -2417,10 +2397,10 @@
   {
     "ecosystem": "cargo",
     "name": "libsqlite3-sys",
-    "version": "0.30.1",
+    "version": "0.39.1",
     "license": "MIT",
     "notices": [
-      "1b22c746764567f538d003a5ed8abf27e3957939727be7e896f928a37724c40f"
+      "6061b8ea5b16d94a796c9837aadc73a8e72a11b3045c98d3a0712d2a0fef84ac"
     ]
   },
   {
@@ -3078,7 +3058,7 @@
   {
     "ecosystem": "cargo",
     "name": "pin-project-lite",
-    "version": "0.2.18",
+    "version": "0.2.19",
     "license": "Apache-2.0 OR MIT",
     "notices": [
       "4bf96504d6e83ce5c6fc7167f1795d9ceaa68e70ab86bc5d08ab93184262bbbe",
@@ -3541,11 +3521,18 @@
   },
   {
     "ecosystem": "cargo",
+    "name": "rsqlite-vfs",
+    "version": "0.2.0",
+    "license": "MIT",
+    "notices": []
+  },
+  {
+    "ecosystem": "cargo",
     "name": "rusqlite",
-    "version": "0.32.1",
+    "version": "0.41.1",
     "license": "MIT",
     "notices": [
-      "1b22c746764567f538d003a5ed8abf27e3957939727be7e896f928a37724c40f"
+      "6061b8ea5b16d94a796c9837aadc73a8e72a11b3045c98d3a0712d2a0fef84ac"
     ]
   },
   {
@@ -3933,7 +3920,7 @@
   {
     "ecosystem": "cargo",
     "name": "sha2",
-    "version": "0.11.2",
+    "version": "0.11.3",
     "license": "MIT OR Apache-2.0",
     "notices": [
       "e8541ea93f027a6c2cf077362f74492bdf0bb8354f63029962d84f1c130937a4",
@@ -4045,6 +4032,15 @@
     "license": "MIT",
     "notices": [
       "4603441e4a5a2a389f21ba187cff8354a6e0c48b749d227976cc2d218d17a3f3"
+    ]
+  },
+  {
+    "ecosystem": "cargo",
+    "name": "sqlite-wasm-rs",
+    "version": "0.6.3",
+    "license": "MIT",
+    "notices": [
+      "4a219f6afd099a6eb724189f7c632ed734f5010c25a6e1aa69dc82ef649010a2"
     ]
   },
   {
@@ -7295,7 +7291,7 @@
   {
     "ecosystem": "npm",
     "name": "cross-spawn",
-    "version": "7.0.6",
+    "version": "7.1.2",
     "license": "MIT",
     "notices": [
       "5e7b89989b946961a7f3a87fc689adf92798f4322e2a27f1852c94ff2f9fa7f6"
@@ -7947,7 +7943,7 @@
   {
     "ecosystem": "npm",
     "name": "minimatch",
-    "version": "11.0.9",
+    "version": "11.0.10",
     "license": "BlueOak-1.0.0",
     "notices": [
       "aa4c6585f201d6525bf712407f54c84fd7d607f1c129a25294b0969fbfba6863"

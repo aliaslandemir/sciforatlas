@@ -10,6 +10,10 @@ Official documentation consulted on 2026-11-25 and revisited for Priority 1 on 2
 - OS credential-store binding: https://docs.rs/keyring/3.6.3/keyring/
 - Native save dialogs: https://v2.tauri.app/plugin/dialog/
 
+## December 6 documentation check
+
+Rechecked the official [OpenAlex authentication](https://help.openalex.org/api/authentication/) and [Crossref access](https://www.crossref.org/documentation/retrieve-metadata/rest-api/access-and-authentication/) pages. Both document the bearer headers used here. Crossref documents one concurrent public query at one request per second, consistent with the current host gate. OpenAlex documents a 100-record page maximum; the adapter uses at most 100. This was a documentation check, not an authenticated live acceptance run. Europe PMC documentation could not be fetched through the documentation browser; its adapter was not changed. A subsequent live acceptance run on December 6 succeeded against all three actual APIs: 891 deduplicated records, stable cached pagination, and 569 records for the supported Boolean/date/OA/citation query. Crossref explicitly rejected its unsupported Boolean query. OpenAlex citation acceptance reached 80 nodes / 81 edges in six requests, extended to 120 / 122 in three further requests, then reused the persisted cache without network. These were anonymous requests, not credential-authentication tests.
+
 ## Literature
 
 OpenAlex uses `GET https://api.openalex.org/works`, encoded search/filter/sort/page parameters, quoted DOI filters, inclusive year/citation bounds and provenance timestamps. References retrieve a work and page its `referenced_works` in batches of 20 through an OpenAlex-ID filter. Incoming citations use `filter=cites:W…`, 20 records per page, citation-count ordering. Configurable breadth-first traversal and incremental offsets remain constrained by depth, node, edge and actual-attempt budgets; retries count and cache hits do not. Caller URLs and arbitrary filters are not accepted by citation commands.

@@ -6,6 +6,10 @@ pub struct Database {
     pub(crate) connection: Connection,
 }
 type DbResult<T> = Result<T, String>;
+fn nonnegative_count(row: &rusqlite::Row<'_>, column: usize) -> rusqlite::Result<u64> {
+    let value = row.get::<_, i64>(column)?;
+    u64::try_from(value).map_err(|_| rusqlite::Error::IntegralValueOutOfRange(column, value))
+}
 impl Database {
     pub fn open(path: &Path) -> DbResult<Self> {
         let connection = Connection::open(path).map_err(|e| e.to_string())?;
@@ -121,7 +125,7 @@ impl Database {
             .query_map([], |r| {
                 Ok(crate::domain::YearCount {
                     year: r.get(0)?,
-                    count: r.get(1)?,
+                    count: nonnegative_count(r, 1)?,
                 })
             })
             .map_err(|e| e.to_string())?
@@ -197,7 +201,7 @@ impl Database {
         };
         let total = self
             .connection
-            .query_row(count_sql, [&fts], |r| r.get(0))
+            .query_row(count_sql, [&fts], |r| nonnegative_count(r, 0))
             .map_err(|e| e.to_string())?;
         let mut statement = self
             .connection

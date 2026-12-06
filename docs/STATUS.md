@@ -1,6 +1,18 @@
 # Verification status
 
-Updated 2026-12-04 for **sciforatlas v0.1.0**. No release, tag, commit or push was created.
+Updated 2026-12-06 for **sciforatlas v0.1.0**. No release, tag, commit or push was created.
+
+## December 6 initial-publication preparation
+
+Rewrote the README around the local literature workflow and its limits, added contributor notes, reused the existing icon as a favicon, and added a page description. Version remains 0.1.0, a developer preview. Existing CI covers three operating systems; added the missing core all-target Clippy check. No application features, direct dependencies or user data were removed. The specification and MIT licence remain unchanged.
+
+Updated two transitive development dependencies: cross-spawn 7.0.6 → 7.1.2 and minimatch 11.0.9 → 11.0.10. The initial npm audit reported one critical and one low affected package; the compatible updates and clean npm ci reported zero vulnerabilities. Regenerated the locked dependency inventory and notices (923 packages, 435 distinct notice texts; 110 entries still lack installed notice files, including optional platform packages). This does not close the distribution review in THIRD_PARTY.md.
+
+Tracked-file and all three reachable-commit scans found no common GitHub/AWS/OpenAI token or private-key signatures. This was a pattern scan, not a security certification. Git ignores local papers, databases, environment files, dependencies and build artifacts. The original WSL path remains in the user specification as historical context; no application path depends on it. Reviewed native command boundaries, provider HTTP limits and browser storage usage (theme/text-size preferences only).
+
+Verification in this pass: clean npm ci, frontend production build, ESLint, all 31 frontend tests and Prettier passed. Rust formatting, 43 core tests, 43 desktop-feature tests and both all-target Clippy configurations with warnings denied passed. The native Tauri/WebKit fixture displayed persisted article metadata, its DOI and all eight collection SVG figures; the scripted checks reported PASS. Replaced the old Discover screenshot with three inspected native captures using that synthetic fixture and temporary storage. Capture pauses are excluded from any performance claim. No private corpus was used. The optimized Linux desktop build passed with npm run tauri -- build --no-bundle after an earlier attempt was terminated with exit 143; no compiler diagnostic accompanied that termination. The existing Vite advisory for the lazy Plotly chunk remains. Installer bundling and signing were not run.
+
+OpenAlex and Crossref official authentication documentation was checked against the adapters; see API_PROVIDERS.md. Europe PMC documentation could not be retrieved. No live provider or authenticated credential acceptance was performed in this pass. cargo audit could not run because cargo-audit is not installed. Native folder/save dialogs, Windows/macOS runtime acceptance, signing and installer licence clearance remain open.
 
 ## December 4 repository cleanup
 

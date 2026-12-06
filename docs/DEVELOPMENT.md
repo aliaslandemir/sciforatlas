@@ -49,3 +49,11 @@ With Vite running and a Linux display available, `cargo run --manifest-path src-
 Run `npm run clean -- --dry-run` to preview, then `npm run clean` to remove generated frontend output, TypeScript/Vite caches, generated Tauri schemas and Rust compiler artifacts. Stop development servers/builds first. Cleanup retains `src-tauri/target/release/sciforatlas` (or `.exe`), any release installers, installed npm dependencies, source files, lockfiles and local documents. A later build recreates its artifacts and will take longer after cleanup. The desktop Rust library builds only its required Rust library format, avoiding unused static/shared library outputs.
 
 The `src-tauri/analysethis/` folder contains local user documents and is excluded from Git/formatting. Cleanup does not modify it. Keep databases and credentials out of source control. The cleanup script deliberately has no arbitrary-path deletion option.
+
+## Before the first public push
+
+Run the checks above, inspect `git diff --check` and `git status --short`, and review the staged diff. Keep STATUS.md honest about checks that could not run. Run `npm audit` and, with cargo-audit installed, `cargo audit --file src-tauri/Cargo.lock`; these need advisory-network access. Review the existing MIT attribution before publication and THIRD_PARTY.md before distributing binaries.
+
+The README screenshots show the native Linux app with `src-tauri/tests/fixtures/article.md`, processed by the real Rust analysis pipeline in temporary storage. The article is synthetic test data. Refresh captures when the interface changes; do not put private paper contents or credentials in screenshots.
+
+Suggested GitHub description: “Desktop scientific literature search, citation exploration and local PDF/Markdown analysis. Built with Rust and Tauri.” Suggested topics: `rust`, `tauri`, `literature-search`, `research-tools`, `openalex`, `sqlite`, `bibliometrics`.
